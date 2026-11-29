@@ -42,6 +42,16 @@ Portofolio pribadi Lamberth Paulinus Rumpaidus menyajikan profil, karya, dokumen
 | `assets/` | Tipografi, identitas visual, kode interaksi dan gaya |
 | `server.cjs` | Server lokal tanpa dependensi eksternal |
 
+## Formulir kontak dan konfirmasi email
+
+Formulir mengirim pesan melalui Netlify Functions dan Resend, dengan konfirmasi otomatis berdasarkan kategori dan bahasa situs. Tetapkan environment variables di Netlify untuk proyek profil, scope Functions (Production):
+
+- `RESEND_API_KEY`: API key khusus Portfolio, Sending access, domain auth.lamberthrumpaidus.tech.
+- `CONTACT_TO`: alamat email pemilik yang menerima pesan.
+- `CONTACT_FROM`: opsional, default `Portfolio <portfolio@auth.lamberthrumpaidus.tech>`.
+
+Jangan menyimpan API key dalam source code. Setelah deployment, uji pengiriman, cek kotak masuk pengunjung dan pemilik serta Resend Logs. Endpoint memiliki validasi, honeypot, pembatasan per IP/domain, dan idempotensi. Pengiriman menggunakan dua email per permintaan dan berbagi kuota akun Resend.
+
 ## Menjalankan secara lokal
 
 ```bash
