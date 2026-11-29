@@ -54,6 +54,8 @@ Jangan menyimpan API key dalam source code. Setelah deployment, uji pengiriman, 
 
 ## Pengujian deployment produksi
 
+Deployment produksi perlu dijalankan ulang setelah perubahan alamat penerima `CONTACT_TO`. Pastikan konfigurasi terbaru diterapkan pada fungsi kontak sebelum menguji pengiriman baru.
+
 Setelah konfigurasi variabel lingkungan Resend diperbarui, lakukan deployment produksi terbaru untuk menerapkan konfigurasi fungsi kontak. Verifikasi status Published di Netlify dan uji formulir kontak serta email konfirmasi menggunakan alamat pengujian yang Anda miliki.
 
 ## Menjalankan secara lokal
