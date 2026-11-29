@@ -3,30 +3,42 @@
   <img src="./assets/images/logo-lr-web.png" alt="Identitas visual Lamberth Rumpaidus — Portofolio" width="140" />
   <h1>Lamberth Rumpaidus — Portofolio</h1>
   <p>Portofolio digital · Pengembangan kreatif · Pengalaman interaktif</p>
-  <p><a href="https://lamberthrumpaidusprofile.netlify.app/">Website</a> · <a href="https://lamberthrumpaidusprofile.netlify.app/documentation.html">Dokumentasi</a> · <a href="https://github.com/lamberthrumpaidus/lamberthrumpaidus">Profil pengembang</a></p>
+  <p><a href="https://lamberthrumpaidus.tech/">Website</a> · <a href="https://lamberthrumpaidus.tech/documentation.html">Dokumentasi</a> · <a href="https://github.com/lamberthrumpaidus/lamberthrumpaidus">Profil pengembang</a></p>
 </div>
 
 ---
 
 ## Gambaran umum
 
-Portofolio pribadi Lamberth Paulinus Rumpaidus menyajikan profil, karya, dokumentasi, serta pengalaman visual interaktif. Website menjadi pusat navigasi untuk mengenal pengembang dan menelusuri kode sumber proyek melalui GitHub.
+Portofolio pribadi Lamberth Paulinus Rumpaidus menyajikan profil, karya, dokumentasi, serta pengalaman visual interaktif. Website ini bertindak sebagai **gateway utama** pada domain `https://lamberthrumpaidus.tech/` yang mengintegrasikan seluruh proyek web melalui reverse proxy Netlify.
 
-## Bagian utama
+## Bagian utama & Integrasi Domain
 
-| Halaman | Keterangan |
+| Halaman / Path | Keterangan |
 |---|---|
-| [Beranda](https://lamberthrumpaidusprofile.netlify.app/) | Profil, proyek, keahlian dan kontak |
-| [Dokumentasi proyek](https://lamberthrumpaidusprofile.netlify.app/documentation.html) | Studi kasus dan dokumentasi teknis |
-| [Sistem desain](https://lamberthrumpaidusprofile.netlify.app/design-system.html) | Identitas visual, tipografi, warna, dan komponen |
+| [`/`](https://lamberthrumpaidus.tech/) | Profil, proyek, keahlian dan kontak |
+| [`/documentation.html`](https://lamberthrumpaidus.tech/documentation.html) | Studi kasus dan dokumentasi teknis |
+| [`/design-system.html`](https://lamberthrumpaidus.tech/design-system.html) | Identitas visual, tipografi, warna, dan komponen |
+| [`/landlord/`](https://lamberthrumpaidus.tech/landlord/) | LANDLORD — 3D Fantasy Browser Game |
+| [`/rubaka/`](https://lamberthrumpaidus.tech/rubaka/) | Rubaka — 2D Action Platformer |
+| [`/lastasylum/`](https://lamberthrumpaidus.tech/lastasylum/) | Last Asylum — 3D Survival Game |
+| [`/ilai/`](https://lamberthrumpaidus.tech/ilai/) | Indie Legends Arcade Island |
+| [`/mentalcare/`](https://lamberthrumpaidus.tech/mentalcare/) | MentalCare — Flutter Web Wellness App |
+| [`/arcade/`](https://lamberthrumpaidus.tech/arcade/) | Arcade Collection Game (20-in-1) |
+| [`/omniscience/`](https://lamberthrumpaidus.tech/omniscience/) | Omni-Science Computing Lab |
+| [`/pixelpay/`](https://lamberthrumpaidus.tech/pixelpay/) | PixelPay — FinTech Top-Up Interface |
+| `/404.html` | THE LOST DIMENSION — Custom WebGL 404 Experience |
 
 ## Struktur
 
 | Lokasi | Fungsi |
 |---|---|
 | `index.html` | Halaman portofolio |
+| `404.html` | Halaman 404 interaktif WebGL (*The Lost Dimension*) |
 | `documentation.html` | Dokumentasi proyek |
 | `design-system.html` | Sistem desain |
+| `netlify.toml` | Konfigurasi reverse proxy, header keamanan, dan HTTP 404 |
+| `sitemap.xml` & `robots.txt` | Metadata pengindeksan mesin pencari |
 | `assets/` | Tipografi, identitas visual, kode interaksi dan gaya |
 | `server.cjs` | Server lokal tanpa dependensi eksternal |
 
@@ -43,5 +55,5 @@ Buka `http://127.0.0.1:8000/`. Node.js diperlukan untuk server lokal; website da
 ---
 
 <div align="center">
-  <sub>Dikembangkan oleh <a href="https://github.com/lamberthrumpaidus/lamberthrumpaidus">Lamberth Rumpaidus</a></sub>
+  <sub>Create by LamberthRumpaidus · <a href="https://github.com/lamberthrumpaidus/lamberthrumpaidus">Lamberth Rumpaidus</a></sub>
 </div>

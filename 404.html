@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- ALL Create by LamberthRumpaidus -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070b12">
+  <title>404 — DIMENSI TIDAK DITEMUKAN | THE LOST DIMENSION</title>
+  <meta name="description" content="Halaman tidak ditemukan. Jelajahi portal dimensi digital resmi milik Lamberth Paulinus Rumpaidus.">
+  <link rel="icon" type="image/png" href="/assets/images/lr-credit-logo-v2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg: #05080f;
+      --panel: rgba(8, 14, 26, 0.72);
+      --panel-strong: rgba(10, 18, 32, 0.88);
+      --border: rgba(110, 231, 216, 0.22);
+      --text: #eef4ff;
+      --muted: #9eb0c9;
+      --accent: #3ef2d1;
+      --gold: #f5d061;
+      --radius: 18px;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #0d1729 0%, #05080f 65%, #020408 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #universe-canvas, #fallback-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+    #fallback-canvas { display: none; }
+    body.no-webgl #universe-canvas { display: none; }
+    body.no-webgl #fallback-canvas { display: block; }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 45%, rgba(2, 4, 10, 0.72) 100%),
+        linear-gradient(180deg, rgba(4, 8, 16, 0.65) 0%, transparent 22%, transparent 72%, rgba(4, 8, 16, 0.88) 100%);
+    }
+
+    .warp-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background: radial-gradient(circle at center, rgba(62, 242, 209, 0.35), rgba(5, 8, 15, 0.95));
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .warp-flash.active { opacity: 1; }
+
+    .hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    .hud a, .hud button { pointer-events: auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .brand-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .brand-pill img { width: 28px; height: 28px; object-fit: contain; }
+    .brand-pill span { font-family: var(--font-display); font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em; }
+    .brand-pill small { display: block; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover, .btn:focus-visible {
+      border-color: var(--accent);
+      background: rgba(16, 30, 50, 0.88);
+      transform: translateY(-1px);
+      outline: none;
+      box-shadow: 0 0 20px rgba(62, 242, 209, 0.18);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(62, 242, 209, 0.22), rgba(245, 208, 97, 0.18));
+      border-color: rgba(62, 242, 209, 0.55);
+    }
+    .btn-recommend {
+      background: linear-gradient(135deg, rgba(245, 208, 97, 0.24), rgba(62, 242, 209, 0.2));
+      border-color: rgba(245, 208, 97, 0.65);
+      color: #fff8dc;
+    }
+
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: auto 0;
+      pointer-events: none;
+      gap: 12px;
+      max-width: 760px;
+      align-self: center;
+      width: 100%;
+    }
+
+    .badge-404 {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(62, 242, 209, 0.1);
+      border: 1px solid rgba(62, 242, 209, 0.35);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .badge-404 i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .hero-card {
+      pointer-events: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      width: 100%;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3.2vw, 2.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      background: linear-gradient(120deg, #ffffff 10%, #a5f3fc 55%, #f5d061 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .desc {
+      margin: 0 auto 14px;
+      color: var(--muted);
+      font-size: clamp(0.88rem, 1.5vw, 0.98rem);
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+
+    .suggestion-box {
+      display: none;
+      margin: 0 auto 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(245, 208, 97, 0.1);
+      border: 1px solid rgba(245, 208, 97, 0.4);
+      text-align: left;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .suggestion-box.visible { display: flex; }
+    .suggestion-copy small {
+      display: block;
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .suggestion-copy strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: #fff;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .portal-hover-tip {
+      min-height: 24px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 500;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .bottom-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .portal-dock {
+      pointer-events: auto;
+      display: grid;
+      grid-template-columns: repeat(9, minmax(118px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(62, 242, 209, 0.4) transparent;
+    }
+
+    .portal-chip {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--panel-strong);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .portal-chip::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--p-color, var(--accent));
+      opacity: 0.85;
+    }
+    .portal-chip:hover, .portal-chip:focus-visible, .portal-chip.active {
+      transform: translateY(-3px);
+      border-color: var(--p-color, var(--accent));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 16px color-mix(in srgb, var(--p-color, #3ef2d1) 35%, transparent);
+      outline: none;
+    }
+    .portal-chip strong {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .portal-chip span {
+      font-size: 0.69rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 4px 4px 0;
+    }
+    .footer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-credit img { width: 20px; height: 20px; object-fit: contain; }
+
+    /* Drawer modal for "Explore All Projects" */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(3, 6, 12, 0.8);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(920px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #0a1220;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .drawer-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; }
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .drawer-card {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px;
+      background: rgba(14, 24, 42, 0.7);
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .drawer-card:hover { transform: translateY(-2px); border-color: var(--p-color, var(--accent)); }
+    .drawer-card .tag { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p-color, var(--accent)); font-weight: 700; }
+    .drawer-card strong { font-family: var(--font-display); font-size: 1rem; }
+    .drawer-card p { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+
+    @media (max-width: 720px) {
+      .hero-card { padding: 14px 15px; }
+      .btn { padding: 8px 12px; font-size: 0.8rem; }
+      .portal-dock { grid-template-columns: repeat(9, minmax(132px, 1fr)); }
+      .footer-bar { justify-content: center; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="universe-canvas" aria-label="Visualisasi 3D The Lost Dimension"></canvas>
+  <canvas id="fallback-canvas" aria-label="Visualisasi Dimensi Digital"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="warp-flash" id="warpFlash" aria-hidden="true"></div>
+
+  <div class="hud">
+    <header class="topbar">
+      <a href="/" class="brand-pill" aria-label="lamberthrumpaidus — Beranda">
+        <img src="/assets/images/lr-credit-logo-v2.png" alt="Logo Lamberth Rumpaidus">
+        <div>
+          <span>lamberthrumpaidus.tech</span>
+          <small>THE LOST DIMENSION</small>
+        </div>
+      </a>
+      <div class="controls-bar">
+        <button type="button" class="btn" id="langToggleBtn" aria-label="Ganti bahasa">ID / EN</button>
+        <button type="button" class="btn" id="audioToggleBtn" aria-pressed="false">🔇 <span data-i18n="audioOff">Aktifkan Suara</span></button>
+        <button type="button" class="btn" id="skipAnimBtn" data-i18n="skipAnim">Lewati Animasi</button>
+      </div>
+    </header>
+
+    <main class="center-stage">
+      <div class="badge-404"><i></i> <span id="requestedPathBadge">404 // LOST DIMENSION</span></div>
+      <section class="hero-card" aria-labelledby="title404">
+        <h1 id="title404" data-i18n="title">404 — DIMENSI TIDAK DITEMUKAN</h1>
+        <p class="desc" data-i18n="desc">
+          Halaman yang Anda cari tidak tersedia atau alamat yang dimasukkan kurang tepat. Silakan pilih salah satu portal untuk menuju website resmi yang tersedia.
+        </p>
+
+        <div class="suggestion-box" id="suggestionBox" role="region" aria-live="polite">
+          <div class="suggestion-copy">
+            <small data-i18n="suggestLabel">Apakah Anda mencari halaman berikut?</small>
+            <strong id="suggestionText">/</strong>
+          </div>
+          <button type="button" class="btn btn-recommend" id="openRecommendedBtn" data-i18n="openRecommended">Buka Halaman yang Direkomendasikan</button>
+        </div>
+
+        <div class="cta-row">
+          <a href="/" class="btn btn-primary" data-i18n="goHome">Kembali ke Beranda</a>
+          <button type="button" class="btn" id="exploreAllBtn" data-i18n="exploreAll">Jelajahi Seluruh Proyek</button>
+        </div>
+      </section>
+      <div class="portal-hover-tip" id="portalHoverTip" aria-live="polite"></div>
+    </main>
+
+    <div class="bottom-area">
+      <nav class="portal-dock" id="portalDock" aria-label="Portal Website Resmi"></nav>
+      <footer class="footer-bar">
+        <div class="footer-credit">
+          <img src="/assets/images/lr-credit-logo-v2.png" alt="Logo LamberthRumpaidus">
+          <span>Create by LamberthRumpaidus</span>
+        </div>
+        <span id="perfBadge">WebGL // 60 FPS Target</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawerTitle" data-i18n="exploreAll">Jelajahi Seluruh Proyek</h2>
+        <button type="button" class="btn" id="closeDrawerBtn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="drawer-grid" id="drawerGrid"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+    const PORTALS = [
+      {
+        id: 'portfolio',
+        name: 'Portofolio',
+        nameEn: 'Portfolio',
+        path: '/',
+        theme: 'Gold & White',
+        color: '#f5d061',
+        secondary: '#ffffff',
+        descId: 'Gateway utama portofolio digital & studi kasus Lamberth Paulinus Rumpaidus.',
+        descEn: 'Main digital portfolio gateway and software engineering case studies.',
+        aliases: ['portofolio', 'portfolio', 'beranda', 'home', 'profil', 'profile', 'index']
+      },
+      {
+        id: 'landlord',
+        name: 'LANDLORD',
+        nameEn: 'LANDLORD',
+        path: '/landlord/',
+        theme: 'Fire & Fantasy',
+        color: '#ff6a2b',
+        secondary: '#ffbb33',
+        descId: 'Permainan petualangan fantasi 3D berbasis WebGL dengan eksplorasi dunia.',
+        descEn: '3D WebGL fantasy adventure game with open-realm exploration.',
+        aliases: ['landlord', 'landlrod', 'landlor', 'realms', 'fantasy']
+      },
+      {
+        id: 'rubaka',
+        name: 'Rubaka',
+        nameEn: 'Rubaka',
+        path: '/rubaka/',
+        theme: 'Teal & Emerald',
+        color: '#7ce8d3',
+        secondary: '#1be7b8',
+        descId: 'Action platformer 2D berbasis HTML5 Canvas dengan fisika & audio sintetis.',
+        descEn: '2D HTML5 Canvas action platformer with physics and synthesized audio.',
+        aliases: ['rubaka', 'rubka', 'rubak', 'platformer']
+      },
+      {
+        id: 'lastasylum',
+        name: 'Last Asylum',
+        nameEn: 'Last Asylum',
+        path: '/lastasylum/',
+        theme: 'Survival & Horror',
+        color: '#e05246',
+        secondary: '#e1b083',
+        descId: 'Permainan survival 3D dengan eksplorasi hutan, perburuan, dan markas.',
+        descEn: '3D survival game featuring forest exploration, hunting, and base building.',
+        aliases: ['lastasylum', 'last-asylum', 'lastaslyum', 'asylum', 'survival']
+      },
+      {
+        id: 'ilai',
+        name: 'Indie Legends Arcade Island',
+        nameEn: 'Indie Legends Arcade Island',
+        path: '/ilai/',
+        theme: 'Neon Arcade',
+        color: '#00f0ff',
+        secondary: '#ff2bd6',
+        descId: 'Platform katalog permainan indie lintas genre dengan mode offline.',
+        descEn: 'Cross-genre indie browser game platform with offline support.',
+        aliases: ['ilai', 'indie', 'arcade-island', 'indielegends', 'legends']
+      },
+      {
+        id: 'mentalcare',
+        name: 'MentalCare',
+        nameEn: 'MentalCare',
+        path: '/mentalcare/',
+        theme: 'Calm Green',
+        color: '#6fcf97',
+        secondary: '#a8e6cf',
+        descId: 'Aplikasi pendamping kesejahteraan mental mahasiswa berbasis Flutter Web.',
+        descEn: 'Student mental wellness companion built with Flutter Web.',
+        aliases: ['mentalcare', 'mentlcare', 'mental', 'care', 'wellness']
+      },
+      {
+        id: 'arcade',
+        name: 'Arcade Collection Game',
+        nameEn: 'Arcade Collection Game',
+        path: '/arcade/',
+        theme: 'Retro Gaming',
+        color: '#adf1d2',
+        secondary: '#9b5de5',
+        descId: 'Koleksi 20-in-1 game klasik retro dalam satu portal arcade.',
+        descEn: '20-in-1 retro classic browser games collection.',
+        aliases: ['arcade', 'arcadecollection', 'games', 'retro', '20in1']
+      },
+      {
+        id: 'omniscience',
+        name: 'Omni Science',
+        nameEn: 'Omni Science',
+        path: '/omniscience/',
+        theme: 'Science & Space',
+        color: '#5b8cff',
+        secondary: '#91b5ff',
+        descId: 'Laboratorium komputasi ilmiah interaktif untuk kalkulus numerik & fisika.',
+        descEn: 'Interactive scientific computing lab for numerical calculus and physics.',
+        aliases: ['omniscience', 'omni_science', 'omni', 'science', 'sains']
+      },
+      {
+        id: 'pixelpay',
+        name: 'PixelPay',
+        nameEn: 'PixelPay',
+        path: '/pixelpay/',
+        theme: 'FinTech Cyber',
+        color: '#38bdf8',
+        secondary: '#fbbf24',
+        descId: 'Antarmuka teknologi finansial dan layanan top-up digital modern.',
+        descEn: 'Modern fintech and digital top-up web experience.',
+        aliases: ['pixelpay', 'pixlpay', 'pixel', 'pay', 'topup', 'fintech']
+      }
+    ];
+
+    const STATIC_ROUTES = [
+      { path: '/documentation.html', name: 'Dokumentasi', nameEn: 'Documentation', aliases: ['documentation', 'docs', 'dokumentasi', 'doc'] },
+      { path: '/design-system.html', name: 'Design System', nameEn: 'Design System', aliases: ['design-system', 'design', 'ui', 'sistem-desain'] }
+    ];
+
+    const I18N = {
+      id: {
+        title: '404 — DIMENSI TIDAK DITEMUKAN',
+        desc: 'Halaman yang Anda cari tidak tersedia atau alamat yang dimasukkan kurang tepat. Silakan pilih salah satu portal untuk menuju website resmi yang tersedia.',
+        suggestLabel: 'Apakah Anda mencari halaman berikut?',
+        openRecommended: 'Buka Halaman yang Direkomendasikan',
+        goHome: 'Kembali ke Beranda',
+        exploreAll: 'Jelajahi Seluruh Proyek',
+        audioOff: 'Aktifkan Suara',
+        audioOn: 'Nonaktifkan Suara',
+        skipAnim: 'Lewati Animasi',
+        hoverHint: 'Arahkan atau pilih portal untuk memasuki dimensi proyek'
+      },
+      en: {
+        title: '404 — DIMENSION NOT FOUND',
+        desc: 'The page you are looking for is unavailable or the address is incorrect. Please choose one of the portals to visit an official website.',
+        suggestLabel: 'Were you looking for this page?',
+        openRecommended: 'Open Recommended Page',
+        goHome: 'Back to Home',
+        exploreAll: 'Explore All Projects',
+        audioOff: 'Enable Sound',
+        audioOn: 'Mute Sound',
+        skipAnim: 'Skip Animation',
+        hoverHint: 'Hover or select a portal to enter the project dimension'
+      }
+    };
+
+    let lang = (localStorage.getItem('portfolio-language') === 'en') ? 'en' : 'id';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animationSkipped = reducedMotion;
+    let isNavigating = false;
+
+    // --- Damerau-Levenshtein Smart URL Correction ---
+    function damerauLevenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) d[i][0] = i;
+      for (let j = 0; j <= n; j++) d[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+            d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + cost);
+          }
+        }
+      }
+      return d[m][n];
+    }
+
+    function findBestRouteSuggestion(rawPathname) {
+      const cleaned = rawPathname.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9\-_.]/g, '');
+      if (!cleaned) return null;
+      const firstSeg = cleaned.split('/')[0];
+      const candidates = [...PORTALS, ...STATIC_ROUTES];
+      let best = null;
+      let bestScore = 0;
+
+      for (const item of candidates) {
+        for (const alias of item.aliases) {
+          const dist = damerauLevenshtein(firstSeg, alias);
+          const maxLen = Math.max(firstSeg.length, alias.length);
+          const sim = 1 - dist / maxLen;
+          const prefixBonus = (alias.startsWith(firstSeg) || firstSeg.startsWith(alias)) ? 0.14 : 0;
+          const score = sim + prefixBonus;
+          if ((sim >= 0.52 || dist <= 2) && score > bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+      }
+      return best;
+    }
+
+    const rawPath = window.location.pathname || '/404';
+    document.getElementById('requestedPathBadge').textContent = `404 // ${rawPath.slice(0, 38)}`;
+    const recommended = findBestRouteSuggestion(rawPath);
+    const suggestionBox = document.getElementById('suggestionBox');
+    const suggestionText = document.getElementById('suggestionText');
+    const openRecommendedBtn = document.getElementById('openRecommendedBtn');
+
+    if (recommended) {
+      suggestionBox.classList.add('visible');
+      suggestionText.textContent = `${recommended.name} (${recommended.path})`;
+      openRecommendedBtn.addEventListener('click', () => enterPortal(recommended.path, recommended.color));
+    }
+
+    // --- Language & UI Sync ---
+    function applyLanguage() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('langToggleBtn').textContent = lang === 'id' ? 'ID → EN' : 'EN → ID';
+      document.getElementById('portalHoverTip').textContent = dict.hoverHint;
+      if (recommended) {
+        suggestionText.textContent = `${lang === 'en' ? recommended.nameEn : recommended.name} (${recommended.path})`;
+      }
+      renderDockAndDrawer();
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      lang = lang === 'id' ? 'en' : 'id';
+      localStorage.setItem('portfolio-language', lang);
+      applyLanguage();
+    });
+
+    // --- Spatial Audio (Default OFF, user gesture required) ---
+    let audioCtx = null;
+    let audioGain = null;
+    let audioEnabled = false;
+    const audioBtn = document.getElementById('audioToggleBtn');
+
+    function toggleAudio() {
+      if (!audioEnabled) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContext();
+          audioGain = audioCtx.createGain();
+          audioGain.gain.value = 0.06;
+          audioGain.connect(audioCtx.destination);
+
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          osc1.type = 'sine';
+          osc1.frequency.value = 55;
+          osc2.type = 'triangle';
+          osc2.frequency.value = 82.41;
+          filter.type = 'lowpass';
+          filter.frequency.value = 220;
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(audioGain);
+          osc1.start();
+          osc2.start();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        audioGain.gain.setTargetAtTime(0.06, audioCtx.currentTime, 0.25);
+        audioEnabled = true;
+        audioBtn.setAttribute('aria-pressed', 'true');
+        audioBtn.innerHTML = `🔊 <span data-i18n="audioOn">${I18N[lang].audioOn}</span>`;
+      } else {
+        if (audioCtx && audioGain) {
+          audioGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.2);
+        }
+        audioEnabled = false;
+        audioBtn.setAttribute('aria-pressed', 'false');
+        audioBtn.innerHTML = `🔇 <span data-i18n="audioOff">${I18N[lang].audioOff}</span>`;
+      }
+    }
+
+    function playChime(freq = 520) {
+      if (!audioEnabled || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.18);
+      g.gain.setValueAtTime(0.05, now);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+
+    audioBtn.addEventListener('click', toggleAudio);
+
+    // --- Dock & Drawer ---
+    const dockEl = document.getElementById('portalDock');
+    const drawerGrid = document.getElementById('drawerGrid');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function renderDockAndDrawer() {
+      dockEl.innerHTML = '';
+      drawerGrid.innerHTML = '';
+      PORTALS.forEach((p, idx) => {
+        const title = lang === 'en' ? p.nameEn : p.name;
+        const desc = lang === 'en' ? p.descEn : p.descId;
+
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'portal-chip';
+        chip.style.setProperty('--p-color', p.color);
+        chip.innerHTML = `<strong>${title}</strong><span>${p.path}</span>`;
+        chip.addEventListener('mouseenter', () => focusPortal(idx, true));
+        chip.addEventListener('focus', () => focusPortal(idx, false));
+        chip.addEventListener('click', () => enterPortal(p.path, p.color, idx));
+        dockEl.appendChild(chip);
+
+        const card = document.createElement('a');
+        card.href = p.path;
+        card.className = 'drawer-card';
+        card.style.setProperty('--p-color', p.color);
+        card.innerHTML = `<span class="tag">${p.theme}</span><strong>${title}</strong><p>${desc}</p>`;
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          drawerBackdrop.classList.remove('open');
+          enterPortal(p.path, p.color, idx);
+        });
+        drawerGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById('exploreAllBtn').addEventListener('click', () => drawerBackdrop.classList.add('open'));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => drawerBackdrop.classList.remove('open'));
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') drawerBackdrop.classList.remove('open');
+    });
+
+    // --- Navigation / Portal Entry Transition ---
+    let cameraFlyTarget = null;
+    function enterPortal(path, color = '#3ef2d1', portalIdx = -1) {
+      if (isNavigating) return;
+      isNavigating = true;
+      playChime(660);
+      const flash = document.getElementById('warpFlash');
+      flash.style.background = `radial-gradient(circle at center, ${color}66, rgba(5, 8, 15, 0.98))`;
+
+      if (animationSkipped || document.body.classList.contains('no-webgl') || portalIdx < 0) {
+        flash.classList.add('active');
+        setTimeout(() => { window.location.assign(path); }, 180);
+        return;
+      }
+
+      cameraFlyTarget = portalIdx;
+      setTimeout(() => flash.classList.add('active'), 320);
+      setTimeout(() => { window.location.assign(path); }, 680);
+    }
+
+    let focusedIdx = -1;
+    function focusPortal(idx, chime = false) {
+      focusedIdx = idx;
+      const p = PORTALS[idx];
+      if (!p) return;
+      const desc = lang === 'en' ? p.descEn : p.descId;
+      document.getElementById('portalHoverTip').textContent = `${p.name} (${p.path}) — ${desc}`;
+      document.querySelectorAll('.portal-chip').forEach((el, i) => el.classList.toggle('active', i === idx));
+      if (chime) playChime(440 + idx * 35);
+    }
+
+    // --- 2D Fallback Renderer (if WebGL unsupported or context lost) ---
+    function startFallbackCanvas() {
+      document.body.classList.add('no-webgl');
+      document.getElementById('perfBadge').textContent = 'Canvas 2D Fallback // Accessible Mode';
+      const canvas = document.getElementById('fallback-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      const stars = Array.from({ length: 140 }, () => ({
+        x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + 0.4, s: Math.random() * 0.4 + 0.1
+      }));
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      function loop(t) {
+        ctx.fillStyle = '#05080f';
+        ctx.fillRect(0, 0, w, h);
+        for (const st of stars) {
+          const y = ((st.y + t * 0.00002 * st.s) % 1) * h;
+          ctx.fillStyle = `rgba(140, 235, 225, ${0.25 + st.r * 0.25})`;
+          ctx.beginPath();
+          ctx.arc(st.x * w, y, st.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reducedMotion) requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // --- Three.js WebGL Dimension ---
+    function initWebGL() {
+      let renderer;
+      try {
+        const canvas = document.getElementById('universe-canvas');
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false });
+      } catch {
+        startFallbackCanvas();
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050811, 0.024);
+
+      const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 180);
+      camera.position.set(0, 2.2, animationSkipped ? 14.5 : 32);
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.72, 0.55, 0.22);
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0x4b6b99, 0.85));
+      const keyLight = new THREE.PointLight(0x3ef2d1, 45, 50);
+      keyLight.position.set(0, 6, 8);
+      scene.add(keyLight);
+      const goldLight = new THREE.PointLight(0xf5d061, 32, 45);
+      goldLight.position.set(-7, -3, 5);
+      scene.add(goldLight);
+
+      // Custom GLSL Nebula Sky Dome
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `
+          varying vec3 vPos;
+          void main() {
+            vPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vPos;
+          uniform float uTime;
+          void main() {
+            vec3 dir = normalize(vPos);
+            float wave = sin(dir.x * 5.0 + uTime * 0.25) * cos(dir.y * 4.0 - uTime * 0.18);
+            float grid = smoothstep(0.96, 1.0, abs(sin(dir.x * 24.0)) * abs(sin(dir.z * 24.0)));
+            vec3 col = mix(vec3(0.02, 0.03, 0.07), vec3(0.05, 0.14, 0.22), clamp(wave * 0.5 + 0.5, 0.0, 1.0));
+            col += vec3(0.08, 0.45, 0.42) * grid * 0.25;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      scene.add(new THREE.Mesh(new THREE.SphereGeometry(90, 32, 24), skyMat));
+
+      // Digital Universe Floor Grid
+      const grid = new THREE.GridHelper(90, 45, 0x26b9a8, 0x0e1d33);
+      grid.position.y = -4.2;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.32;
+      scene.add(grid);
+
+      // Ambient Cosmic Particle Field
+      const starCount = 1200;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        starPos[i * 3] = (Math.random() - 0.5) * 65;
+        starPos[i * 3 + 1] = (Math.random() - 0.5) * 35;
+        starPos[i * 3 + 2] = (Math.random() - 0.5) * 55;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      const starMat = new THREE.PointsMaterial({ color: 0x8ef7e8, size: 0.09, transparent: true, opacity: 0.72 });
+      const starField = new THREE.Points(starGeo, starMat);
+      scene.add(starField);
+
+      // 3D "404" Particle + PBR Sculpture
+      function sample404Points() {
+        const c = document.createElement('canvas');
+        c.width = 280;
+        c.height = 110;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 88px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('404', c.width / 2, c.height / 2 + 4);
+        const img = ctx.getImageData(0, 0, c.width, c.height).data;
+        const pts = [];
+        for (let y = 0; y < c.height; y += 3) {
+          for (let x = 0; x < c.width; x += 3) {
+            if (img[(y * c.width + x) * 4] > 140) {
+              pts.push([(x - c.width / 2) * 0.045, (c.height / 2 - y) * 0.045 + 2.7, (Math.random() - 0.5) * 0.55]);
+            }
+          }
+        }
+        return pts;
+      }
+
+      const targetPts = sample404Points();
+      const pCount = targetPts.length;
+      const pCurr = new Float32Array(pCount * 3);
+      const pStart = new Float32Array(pCount * 3);
+      const pTarget = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        const sx = (Math.random() - 0.5) * 26;
+        const sy = (Math.random() - 0.5) * 16 + 2;
+        const sz = (Math.random() - 0.5) * 18;
+        pStart[i * 3] = sx; pStart[i * 3 + 1] = sy; pStart[i * 3 + 2] = sz;
+        pCurr[i * 3] = animationSkipped ? targetPts[i][0] : sx;
+        pCurr[i * 3 + 1] = animationSkipped ? targetPts[i][1] : sy;
+        pCurr[i * 3 + 2] = animationSkipped ? targetPts[i][2] : sz;
+        pTarget[i * 3] = targetPts[i][0];
+        pTarget[i * 3 + 1] = targetPts[i][1];
+        pTarget[i * 3 + 2] = targetPts[i][2];
+      }
+      const p404Geo = new THREE.BufferGeometry();
+      p404Geo.setAttribute('position', new THREE.BufferAttribute(pCurr, 3));
+      const p404Mat = new THREE.PointsMaterial({ color: 0xa5f3fc, size: 0.11, transparent: true, opacity: 0.95 });
+      const p404Mesh = new THREE.Points(p404Geo, p404Mat);
+      scene.add(p404Mesh);
+
+      // Interactive 3D Portals with Custom GLSL Vortex Shader
+      const portalMeshes = [];
+      const portalGroup = new THREE.Group();
+      scene.add(portalGroup);
+
+      const vortexVert = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `;
+      const vortexFrag = `
+        varying vec2 vUv;
+        uniform float uTime;
+        uniform vec3 uColorA;
+        uniform vec3 uColorB;
+        uniform float uHover;
+        void main() {
+          vec2 p = vUv * 2.0 - 1.0;
+          float r = length(p);
+          float a = atan(p.y, p.x);
+          float swirl = sin(r * 12.0 - uTime * (2.5 + uHover * 2.0) + a * 3.0);
+          float core = smoothstep(1.0, 0.15, r);
+          float ring = smoothstep(0.95, 0.72, r) * smoothstep(0.38, 0.68, r);
+          vec3 col = mix(uColorA, uColorB, swirl * 0.5 + 0.5);
+          float alpha = clamp(core * 0.68 + ring * (0.55 + uHover * 0.45), 0.0, 1.0) * smoothstep(1.0, 0.85, r);
+          gl_FragColor = vec4(col * (1.1 + uHover * 0.6), alpha);
+        }
+      `;
+
+      PORTALS.forEach((p, idx) => {
+        const angle = (idx / PORTALS.length) * Math.PI * 1.4 - Math.PI * 0.7;
+        const radius = 8.4;
+        const x = Math.sin(angle) * radius;
+        const z = -Math.cos(angle) * radius + 3.8;
+        const y = -0.75 + Math.sin(idx * 1.1) * 0.35;
+
+        const group = new THREE.Group();
+        group.position.set(x, y, z);
+        group.lookAt(0, 0.6, 14);
+
+        const torus = new THREE.Mesh(
+          new THREE.TorusGeometry(0.95, 0.075, 16, 48),
+          new THREE.MeshStandardMaterial({
+            color: p.color,
+            emissive: p.color,
+            emissiveIntensity: 0.65,
+            metalness: 0.75,
+            roughness: 0.2
+          })
+        );
+        group.add(torus);
+
+        const discMat = new THREE.ShaderMaterial({
+          transparent: true,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          uniforms: {
+            uTime: { value: 0 },
+            uColorA: { value: new THREE.Color(p.color) },
+            uColorB: { value: new THREE.Color(p.secondary) },
+            uHover: { value: 0 }
+          },
+          vertexShader: vortexVert,
+          fragmentShader: vortexFrag
+        });
+        const disc = new THREE.Mesh(new THREE.CircleGeometry(0.9, 36), discMat);
+        disc.userData = { portalIdx: idx };
+        group.add(disc);
+
+        if (!animationSkipped) {
+          group.scale.setScalar(0.01);
+          if (window.gsap) {
+            window.gsap.to(group.scale, { x: 1, y: 1, z: 1, duration: 0.9, delay: 0.35 + idx * 0.08, ease: 'back.out(1.4)' });
+          } else {
+            group.scale.setScalar(1);
+          }
+        }
+
+        portalGroup.add(group);
+        portalMeshes.push({ group, torus, disc, discMat, basePos: group.position.clone() });
+      });
+
+      // Opening camera animation
+      if (!animationSkipped && window.gsap) {
+        window.gsap.to(camera.position, { z: 14.5, y: 1.6, duration: 1.8, ease: 'power3.out' });
+      }
+
+      document.getElementById('skipAnimBtn').addEventListener('click', () => {
+        animationSkipped = true;
+        if (window.gsap) window.gsap.killTweensOf(camera.position);
+        camera.position.set(0, 1.6, 14.5);
+        portalMeshes.forEach((pm) => pm.group.scale.setScalar(1));
+        for (let i = 0; i < pCount * 3; i++) pCurr[i] = pTarget[i];
+        p404Geo.attributes.position.needsUpdate = true;
+      });
+
+      // Pointer & Raycasting
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2(0, 0);
+      let targetParallaxX = 0, targetParallaxY = 0;
+
+      function onPointerMove(e) {
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        pointer.x = (cx / window.innerWidth) * 2 - 1;
+        pointer.y = -(cy / window.innerHeight) * 2 + 1;
+        targetParallaxX = pointer.x * 1.1;
+        targetParallaxY = pointer.y * 0.55;
+      }
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: true });
+
+      const canvasEl = document.getElementById('universe-canvas');
+      canvasEl.addEventListener('click', () => {
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(portalMeshes.map((m) => m.disc));
+        if (hits.length > 0) {
+          const idx = hits[0].object.userData.portalIdx;
+          enterPortal(PORTALS[idx].path, PORTALS[idx].color, idx);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        composer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      canvasEl.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        startFallbackCanvas();
+      });
+
+      // Dynamic Quality Scaling & Animation Loop
+      let startTime = performance.now();
+      let frameCount = 0;
+      let lastFpsCheck = performance.now();
+      let useBloom = !reducedMotion;
+
+      function animate(now) {
+        const t = (now - startTime) * 0.001;
+        skyMat.uniforms.uTime.value = t;
+        starField.rotation.y = t * 0.02;
+
+        // Gather particles into 404
+        const gather = animationSkipped ? 1 : Math.min(1, t / 1.6);
+        if (gather < 1.0 || !animationSkipped) {
+          for (let i = 0; i < pCount; i++) {
+            const i3 = i * 3;
+            const wave = Math.sin(t * 1.8 + i * 0.05) * 0.03;
+            pCurr[i3] = THREE.MathUtils.lerp(pStart[i3], pTarget[i3], gather);
+            pCurr[i3 + 1] = THREE.MathUtils.lerp(pStart[i3 + 1], pTarget[i3 + 1], gather) + wave;
+            pCurr[i3 + 2] = THREE.MathUtils.lerp(pStart[i3 + 2], pTarget[i3 + 2], gather);
+          }
+          p404Geo.attributes.position.needsUpdate = true;
+        }
+
+        // Raycast hover
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(portalMeshes.map((m) => m.disc));
+        const hoveredIdx = hits.length > 0 ? hits[0].object.userData.portalIdx : focusedIdx;
+        canvasEl.style.cursor = hits.length > 0 ? 'pointer' : 'default';
+
+        portalMeshes.forEach((pm, idx) => {
+          const isHot = idx === hoveredIdx;
+          pm.discMat.uniforms.uTime.value = t;
+          pm.discMat.uniforms.uHover.value = THREE.MathUtils.lerp(pm.discMat.uniforms.uHover.value, isHot ? 1 : 0, 0.12);
+          pm.torus.material.emissiveIntensity = THREE.MathUtils.lerp(pm.torus.material.emissiveIntensity, isHot ? 1.5 : 0.65, 0.12);
+          pm.group.position.y = pm.basePos.y + Math.sin(t * 1.4 + idx) * 0.12;
+        });
+
+        if (cameraFlyTarget !== null && portalMeshes[cameraFlyTarget]) {
+          const targetPos = portalMeshes[cameraFlyTarget].group.position;
+          camera.position.lerp(targetPos, 0.09);
+          camera.lookAt(targetPos);
+        } else {
+          camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetParallaxX, 0.05);
+          camera.position.y = THREE.MathUtils.lerp(camera.position.y, 1.6 + targetParallaxY, 0.05);
+          camera.lookAt(0, 0.8, 0);
+        }
+
+        if (useBloom) composer.render();
+        else renderer.render(scene, camera);
+
+        // Adaptive FPS scaling
+        frameCount++;
+        if (now - lastFpsCheck > 2000) {
+          const fps = Math.round((frameCount * 1000) / (now - lastFpsCheck));
+          document.getElementById('perfBadge').textContent = `WebGL // ${fps} FPS`;
+          if (fps < 32 && useBloom) {
+            useBloom = false;
+            dpr = 1;
+            renderer.setPixelRatio(1);
+          }
+          frameCount = 0;
+          lastFpsCheck = now;
+        }
+
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    applyLanguage();
+    initWebGL();
+  </script>
+</body>
+</html>

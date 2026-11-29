@@ -373,7 +373,7 @@ window.PORTFOLIO_PROJECTS.push(...[
     "image": "https://raw.githubusercontent.com/lamberthrumpaidus/Indie-Legends-Arcade-Island/main/icon-512.png",
     "imageKind": "logo",
     "repository": "https://github.com/lamberthrumpaidus/Indie-Legends-Arcade-Island",
-    "demo": "https://indielegendsarcadeisland.netlify.app/",
+    "demo": "https://lamberthrumpaidus.tech/ilai/",
     "summary": "Portal permainan browser dengan katalog lintas genre dan koleksi permainan yang dapat diakses secara gratis.",
     "problem": "Menyatukan berbagai permainan dalam satu akses tanpa menyulitkan pencarian dan perpindahan permainan.",
     "approach": "Menyusun katalog, navigasi permainan, dukungan offline, serta integrasi permainan unggulan dalam satu platform web.",
@@ -403,7 +403,7 @@ window.PORTFOLIO_PROJECTS.push(...[
     "image": "https://raw.githubusercontent.com/lamberthrumpaidus/Last-Asylum/main/LAST_ASYLUM_logo.png",
     "imageKind": "logo",
     "repository": "https://github.com/lamberthrumpaidus/Last-Asylum",
-    "demo": "https://lastasylumgame.netlify.app/",
+    "demo": "https://lamberthrumpaidus.tech/lastasylum/",
     "summary": "Permainan survival 3D berbasis browser dengan eksplorasi hutan, perburuan, memasak, perdagangan, dan pengembangan markas.",
     "problem": "Menghubungkan kegiatan bertahan hidup dan pengelolaan sumber daya dalam satu siklus permainan.",
     "approach": "Menyusun sistem perburuan, bahan makanan, pelanggan, koin, peningkatan karakter, serta kontrol komputer dan perangkat seluler.",
@@ -423,9 +423,69 @@ window.PORTFOLIO_PROJECTS.push(...[
       "outcome": "A web version with documented features and mechanics.",
       "reflection": "Game economy balance, visual feedback, and controls remain iterative priorities."
     }
+  },
+  {
+    "id": "mentalcare",
+    "title": "MentalCare",
+    "type": "WELLNESS WEB APP",
+    "category": "web",
+    "image": "https://raw.githubusercontent.com/lamberthrumpaidus/MentalCare/main/app/assets/images/logo_bunga.png",
+    "imageKind": "logo",
+    "repository": "https://github.com/lamberthrumpaidus/MentalCare",
+    "demo": "https://lamberthrumpaidus.tech/mentalcare/",
+    "summary": "Aplikasi pendamping kesejahteraan mental mahasiswa dengan pelacakan suasana hati, jurnal harian, dan layanan konseling.",
+    "problem": "Membantu mahasiswa memantau kondisi emosional dan mengakses dukungan kesejahteraan mental secara terstruktur.",
+    "approach": "Membangun aplikasi lintas platform menggunakan Flutter dan penyimpanan lokal SQLite Web.",
+    "outcome": "Aplikasi web responsif dengan fitur pelacakan mood, jurnal, seminar, dan reservasi konselor.",
+    "reflection": "Isolasi penyimpanan lokal dan desain yang menenangkan mendukung privasi serta kenyamanan pengguna.",
+    "stack": [
+      "Flutter Web",
+      "Dart",
+      "SQLite WASM",
+      "Responsive UI"
+    ],
+    "accent": "#6fcf97",
+    "badge": "Wellness App",
+    "en": {
+      "summary": "A student mental wellness companion app with mood tracking, daily journaling, and counseling booking.",
+      "problem": "Help students monitor emotional well-being and access structured wellness support.",
+      "approach": "Build a cross-platform application with Flutter and local Web SQLite storage.",
+      "outcome": "A responsive web app featuring mood logs, journaling, seminars, and counselor booking.",
+      "reflection": "Local storage isolation and calm UI design support user privacy and comfort."
+    }
+  },
+  {
+    "id": "pixelpay",
+    "title": "PixelPay",
+    "type": "FINTECH INTERFACE",
+    "category": "web",
+    "image": "https://raw.githubusercontent.com/lamberthrumpaidus/pixelpay/main/app-logo.svg",
+    "imageKind": "logo",
+    "repository": "https://github.com/lamberthrumpaidus/pixelpay",
+    "demo": "https://lamberthrumpaidus.tech/pixelpay/",
+    "summary": "Antarmuka layanan transaksi digital dan top-up modern dengan alur pemilihan produk yang cepat dan responsif.",
+    "problem": "Menyederhanakan alur pemilihan nominal, metode pembayaran, dan ringkasan transaksi digital.",
+    "approach": "Merancang antarmuka modular berbasis HTML, CSS, dan JavaScript dengan validasi masukan interaktif.",
+    "outcome": "Portal layanan top-up digital yang ringan, responsif di desktop maupun seluler.",
+    "reflection": "Kejelasan status transaksi dan aksesibilitas formulir menjadi faktor utama pengalaman pengguna.",
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "FinTech UI"
+    ],
+    "accent": "#38bdf8",
+    "badge": "FinTech UI",
+    "en": {
+      "summary": "A modern digital transaction and top-up interface with fast, responsive product selection.",
+      "problem": "Simplify denomination selection, payment method picking, and order summaries.",
+      "approach": "Design a modular HTML/CSS/JS interface with interactive input validation.",
+      "outcome": "A lightweight, responsive digital top-up web portal for desktop and mobile.",
+      "reflection": "Clear transaction status and accessible forms are essential for user trust."
+    }
   }
 ]);
-window.PORTFOLIO_PROJECTS.forEach((p,i)=>{p.number=String(i+1).padStart(2,'0');if(p.id==='rubaka')p.demo='https://rubaka.netlify.app/';if(p.id==='omni')p.demo='https://omn1sc1ence.netlify.app/';if(p.id==='landlord')delete p.imageFallback;});
+window.PORTFOLIO_PROJECTS.forEach((p,i)=>{p.number=String(i+1).padStart(2,'0');if(p.id==='landlord')p.demo='https://lamberthrumpaidus.tech/landlord/';if(p.id==='rubaka')p.demo='https://lamberthrumpaidus.tech/rubaka/';if(p.id==='omni')p.demo='https://lamberthrumpaidus.tech/omniscience/';if(p.id==='arcade')p.demo='https://lamberthrumpaidus.tech/arcade/';if(p.id==='landlord')delete p.imageFallback;});
 
 window.PORTFOLIO_ACADEMIC = [
   {

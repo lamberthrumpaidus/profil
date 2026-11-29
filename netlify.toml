@@ -1,12 +1,128 @@
 [build]
   publish = "."
 
+# ==============================================================================
+# Gateway Reverse Proxy Rules (lamberthrumpaidus.tech)
+# ==============================================================================
+
+[[redirects]]
+  from = "/landlord"
+  to = "/landlord/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/landlord/*"
+  to = "https://landlordgame.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/rubaka"
+  to = "/rubaka/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rubaka/*"
+  to = "https://rubaka.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lastasylum"
+  to = "/lastasylum/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lastasylum/*"
+  to = "https://lastasylumgame.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ilai"
+  to = "/ilai/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ilai/*"
+  to = "https://indielegendsarcadeisland.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/mentalcare"
+  to = "/mentalcare/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/mentalcare/*"
+  to = "https://mentalcare-lamberth.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/arcade"
+  to = "/arcade/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/arcade/*"
+  to = "https://arcadecollectiongame.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/omniscience"
+  to = "/omniscience/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/omniscience/*"
+  to = "https://omn1sc1ence.netlify.app/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/pixelpay"
+  to = "/pixelpay/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pixelpay/*"
+  to = "https://pixelpaytopup.netlify.app/:splat"
+  status = 200
+  force = true
+
+# True HTTP 404 fallback (does not override existing static files)
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# ==============================================================================
+# Security & Caching Headers
+# ==============================================================================
+
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/404.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/assets/*"
