@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="assets/css/atelier.css?v=20261125-torii">
   <link rel="stylesheet" href="assets/css/scrollbars.css?v=20261125-shell">
   <script src="assets/js/data.js?v=20261125-github" defer></script>
-  <script src="assets/js/app.js?v=20261125-layout" defer></script>
+  <script src="assets/js/app.js?v=20261129-contact" defer></script>
   <script type="module" src="assets/js/scene.js?v=20261125-torii"></script>
   <script type="module" src="assets/js/vault-final.js?v=20261125-canvas"></script>
 
@@ -354,22 +354,25 @@
               </svg><span data-i18n="contact.copy">Salin alamat surel</span></button>
           </div>
           <div class="contact-form-wrap reveal">
-            <form id="contactForm" class="contact-form">
+            <form id="contactForm" class="contact-form" method="post" action="/.netlify/functions/contact">
               <div class="form-top"><span class="form-number">FORMULIR / 01</span><span data-i18n="contact.formTitle">Informasi kebutuhan proyek</span></div>
               <div class="field-two"><label><span data-i18n="contact.name">Nama lengkap</span><input name="name" type="text"
-                    autocomplete="name" required maxlength="90" placeholder="Nama lengkap"></label><label><span
+                    autocomplete="name" required minlength="2" maxlength="90" placeholder="Nama lengkap"></label><label><span
                     data-i18n="contact.email">Alamat surel</span><input name="email" type="email" autocomplete="email" required
                     maxlength="140" placeholder="nama@email.com"></label></div><label><span
                   data-i18n="contact.subject">Keperluan</span><select name="subject">
                   <option value="Kolaborasi proyek" data-i18n="contact.opt1">Kolaborasi proyek</option>
                   <option value="Diskusi teknologi" data-i18n="contact.opt2">Diskusi teknologi</option>
+                  <option value="Penawaran kerja" data-i18n="contact.opt4">Penawaran kerja</option>
+                  <option value="Masukan" data-i18n="contact.opt5">Masukan dan saran</option>
                   <option value="Pertanyaan lain" data-i18n="contact.opt3">Pertanyaan lainnya</option>
                 </select></label><label><span data-i18n="contact.message">Pesan</span><textarea name="message" rows="4"
-                  minlength="10" maxlength="3000" required placeholder="Jelaskan kebutuhan proyek Anda..."></textarea></label><button
-                type="submit" class="button button-primary form-send"><span data-i18n="contact.send">Buka aplikasi surel</span><svg class="ico">
+                  minlength="10" maxlength="3000" required placeholder="Jelaskan kebutuhan proyek Anda..."></textarea></label><div hidden aria-hidden="true"><label>Website<input name="website" type="text" autocomplete="off" tabindex="-1"></label></div><button
+                type="submit" class="button button-primary form-send"><span data-i18n="contact.send">Kirim pesan</span><svg class="ico">
                   <use href="#ico-arrow"></use>
                 </svg></button>
-              <p class="form-disclaimer" data-i18n="contact.notice">Formulir ini membuka aplikasi surel pada perangkat Anda. Data pesan tidak disimpan oleh situs.</p>
+              <p class="form-disclaimer" data-i18n="contact.notice">Data kontak digunakan untuk menanggapi pesan dan mengirim konfirmasi melalui layanan email. Jangan sertakan informasi sensitif.</p>
+              <p id="contactStatus" role="status" aria-live="polite" hidden style="border:1px solid;padding:12px 14px;border-radius:12px;line-height:1.5;margin-top:12px"></p>
             </form>
           </div>
         </div>
