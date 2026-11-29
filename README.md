@@ -52,6 +52,10 @@ Formulir mengirim pesan melalui Netlify Functions dan Resend, dengan konfirmasi 
 
 Jangan menyimpan API key dalam source code. Setelah deployment, uji pengiriman, cek kotak masuk pengunjung dan pemilik serta Resend Logs. Endpoint memiliki validasi, honeypot, pembatasan per IP/domain, dan idempotensi. Pengiriman menggunakan dua email per permintaan dan berbagi kuota akun Resend.
 
+## Pengujian deployment produksi
+
+Setelah konfigurasi variabel lingkungan Resend diperbarui, lakukan deployment produksi terbaru untuk menerapkan konfigurasi fungsi kontak. Verifikasi status Published di Netlify dan uji formulir kontak serta email konfirmasi menggunakan alamat pengujian yang Anda miliki.
+
 ## Menjalankan secara lokal
 
 ```bash
