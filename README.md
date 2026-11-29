@@ -58,6 +58,8 @@ Deployment produksi perlu dijalankan ulang setelah perubahan alamat penerima `CO
 
 Setelah konfigurasi variabel lingkungan Resend diperbarui, lakukan deployment produksi terbaru untuk menerapkan konfigurasi fungsi kontak. Verifikasi status Published di Netlify dan uji formulir kontak serta email konfirmasi menggunakan alamat pengujian yang Anda miliki.
 
+Pemeriksaan produksi: pastikan `CONTACT_TO` sesuai alamat aktif pemilik (termasuk seluruh huruf pada nama pengguna Gmail), lalu periksa dua pengiriman terpisah di Resend: notifikasi admin berisi pesan lengkap dan konfirmasi pengunjung. Jika alamat lama berstatus Suppressed, gunakan alamat yang benar pada deployment baru; jangan mengirim ulang ke alamat yang tidak valid.
+
 ## Menjalankan secara lokal
 
 ```bash
