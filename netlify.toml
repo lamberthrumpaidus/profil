@@ -3,13 +3,9 @@
 
 # ==============================================================================
 # Gateway Reverse Proxy Rules (lamberthrumpaidus.tech)
+# Order matters: /* rule MUST precede the bare-path 301 trailing-slash rule
+# so /slug/ matches /* (200 proxy) while /slug redirects 301 -> /slug/.
 # ==============================================================================
-
-[[redirects]]
-  from = "/landlord"
-  to = "/landlord/"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/landlord/*"
@@ -18,8 +14,8 @@
   force = true
 
 [[redirects]]
-  from = "/rubaka"
-  to = "/rubaka/"
+  from = "/landlord"
+  to = "/landlord/"
   status = 301
   force = true
 
@@ -30,8 +26,8 @@
   force = true
 
 [[redirects]]
-  from = "/lastasylum"
-  to = "/lastasylum/"
+  from = "/rubaka"
+  to = "/rubaka/"
   status = 301
   force = true
 
@@ -42,8 +38,8 @@
   force = true
 
 [[redirects]]
-  from = "/ilai"
-  to = "/ilai/"
+  from = "/lastasylum"
+  to = "/lastasylum/"
   status = 301
   force = true
 
@@ -54,8 +50,8 @@
   force = true
 
 [[redirects]]
-  from = "/mentalcare"
-  to = "/mentalcare/"
+  from = "/ilai"
+  to = "/ilai/"
   status = 301
   force = true
 
@@ -66,8 +62,8 @@
   force = true
 
 [[redirects]]
-  from = "/arcade"
-  to = "/arcade/"
+  from = "/mentalcare"
+  to = "/mentalcare/"
   status = 301
   force = true
 
@@ -78,8 +74,8 @@
   force = true
 
 [[redirects]]
-  from = "/omniscience"
-  to = "/omniscience/"
+  from = "/arcade"
+  to = "/arcade/"
   status = 301
   force = true
 
@@ -90,8 +86,8 @@
   force = true
 
 [[redirects]]
-  from = "/pixelpay"
-  to = "/pixelpay/"
+  from = "/omniscience"
+  to = "/omniscience/"
   status = 301
   force = true
 
@@ -99,6 +95,12 @@
   from = "/pixelpay/*"
   to = "https://pixelpaytopup.netlify.app/:splat"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/pixelpay"
+  to = "/pixelpay/"
+  status = 301
   force = true
 
 # True HTTP 404 fallback (does not override existing static files)
