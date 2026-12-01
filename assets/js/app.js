@@ -56,7 +56,7 @@ function initNavigation(){
 
 function initProjects(){renderProjects();$$('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});renderProjects()}));$('#projectSearch').addEventListener('input',e=>{search=e.target.value.toLowerCase().trim();renderProjects()});}
 function initContact(){
-  $('#copyEmail').onclick=async()=>{try{await navigator.clipboard.writeText('lamberthrumpaidus@gmail.com');toast(tr('Alamat surel berhasil disalin.','Email address copied.'))}catch{toast('lamberthrumpaidus@gmail.com')}};
+  $('#copyEmail').onclick=async()=>{try{await navigator.clipboard.writeText('lamberthpaulinusrumpaidus@gmail.com');toast(tr('Alamat surel berhasil disalin.','Email address copied.'))}catch{toast('lamberthpaulinusrumpaidus@gmail.com')}};
   const form=$('#contactForm'),button=form.querySelector('button[type=submit]'),label=button.querySelector('[data-i18n="contact.send"]'),status=$('#contactStatus');
   let busy=false,requestId=null,previousPayload='';
   function show(message,error=false){status.hidden=false;status.textContent=message;status.style.borderColor=error?'#d47a75':'#14a58e';status.setAttribute('role',error?'alert':'status');}
@@ -64,11 +64,11 @@ function initContact(){
     e.preventDefault();if(busy||!form.reportValidity())return;
     const f=new FormData(form),payload=Object.fromEntries(f);payload.language=lang;
     const signature=JSON.stringify(payload);
-    if(signature!==previousPayload||!requestId){requestId=crypto.randomUUID();previousPayload=signature;}
+    if(signature!==previousPayload||!requestId){requestId=globalThis.crypto.randomUUID?.() ?? Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), b=>b.toString(16).padStart(2,'0')).join('');previousPayload=signature;}
     payload.requestId=requestId;
     busy=true;button.disabled=true;form.setAttribute('aria-busy','true');status.hidden=true;label.textContent=tr('Mengirim pesan…','Sending message…');
     try{
-      const response=await fetch('/.netlify/functions/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const response=await fetch('/.netlify/functions/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});
       const data=await response.json().catch(()=>({}));
       if(response.ok&&data.ok===true){
         form.reset();requestId=null;previousPayload='';
