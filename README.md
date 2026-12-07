@@ -94,3 +94,7 @@ Rust kini juga memproses validasi kontak, penyusunan dua email Resend, idempoten
 ## Migrasi Rust — tahap 3
 
 Perender dokumentasi lengkap, pencarian perintah, saran rute 404, interpolasi animasi, dan server preview localhost kini memiliki implementasi Rust. Untuk preview jalankan `bash scripts/build-rust.sh` kemudian `cargo run --bin serve`. Server lokal tidak menyediakan gateway Netlify atau pengiriman email produksi. Three.js/GSAP, shader GLSL, data JavaScript historis, penghubung DOM dan fallback browser masih dipertahankan untuk kompatibilitas; migrasi tidak diklaim 100% Rust. Branch main tidak disentuh.
+
+### Pengujian tahap lanjutan
+
+`node scripts/test-contact.mjs` menguji adaptor Netlify dengan Resend palsu (tidak ada email yang benar-benar dikirim). GitHub Actions juga menjalankan pengujian Chromium untuk memastikan WASM benar-benar aktif, katalog, filter, bahasa, tema dan dokumentasi berfungsi. Hasil pengujian pada branch terbaru harus lulus sebelum deployment produksi.

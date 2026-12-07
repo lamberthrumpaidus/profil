@@ -54,7 +54,7 @@ pub fn route_distance(a:&str,b:&str)->usize {
     for (i,row) in d.iter_mut().enumerate(){row[0]=i;}
     for j in 0..=n{d[0][j]=j;}
     for i in 1..=m{for j in 1..=n{
-        let cost=usize::from(a[i-1]!=b[j-1]);
+        let cost=if a[i-1]!=b[j-1]{1}else{0};
         let mut v=(d[i-1][j]+1).min(d[i][j-1]+1).min(d[i-1][j-1]+cost);
         if i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1]{v=v.min(d[i-2][j-2]+cost);}
         d[i][j]=v;

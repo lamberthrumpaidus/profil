@@ -41,10 +41,10 @@ fn prepare(raw: &str, from: &str, to: &str) -> Value {
     }
     if !valid_email(to) || from.is_empty() { return error(503,"unavailable"); }
     let en = s(&data,"language") == "en";
-    let label = topic[usize::from(en)];
+    let label = topic[(if en {1} else {0})];
     let ack_title = if en {"Thank you for reaching out"} else {"Terima kasih telah menghubungi saya"};
     let ack_note = if en {"This is an automatic acknowledgement, not an acceptance of a project or offer."} else {"Email ini merupakan konfirmasi otomatis, bukan persetujuan proyek atau penawaran."};
-    let ack_body = topic[2+usize::from(en)];
+    let ack_body = topic[2+(if en {1} else {0})];
     let owner_title = "Pesan baru dari portofolio";
     let owner_text = format!("{owner_title}\n\nNama pengirim: {name}\nEmail pengirim: {email}\nJenis keperluan: {}\n\nIsi pesan lengkap:\n{message}\n\nUntuk membalas, gunakan tombol Balas pada email ini.",topic[0]);
     let owner_html = layout(owner_title,"NOTIFIKASI ADMIN",&format!(

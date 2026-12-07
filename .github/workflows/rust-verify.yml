@@ -19,6 +19,23 @@ jobs:
           test -s dist/pkg/portfolio_bg.wasm
           test -s dist/index.html
           test -s dist/documentation.html
+      - name: Test contact without real email
+        run: node scripts/test-contact.mjs
+      - name: Install browser test runner
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install chromium
+      - name: Test browser with Rust preview server
+        run: |
+          cargo build --bin serve
+          ./target/debug/serve > /tmp/portfolio-preview.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/test-browser.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: portfolio-rust-preview
