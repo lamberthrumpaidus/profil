@@ -24,9 +24,11 @@
    const grad=ctx.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.53);grad.addColorStop(0,'rgba(219,201,161,0.085)');grad.addColorStop(.48,'rgba(164,189,166,0.03)');grad.addColorStop(1,'rgba(164,189,166,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
    if(reduce.matches)return;
    for(const p of particles){
+     let opacity,px,py;
+     if(window.PORTFOLIO_RUST){[p.x,p.y,opacity,px,py]=window.PORTFOLIO_RUST.particle_pose(p.x,p.y,p.speed,p.phase,p.depth,p.petal,dt,elapsed,w,h,pointer.x,pointer.y)}else{
      p.x+=dt*(p.speed*.40+Math.sin(elapsed*.65+p.phase)*7)*p.depth;p.y+=dt*(p.petal?p.speed:-p.speed*.4)*p.depth;
      if(p.x>w+12)p.x=-12;if(p.x< -12)p.x=w+12;if(p.y>h+12)p.y=-12;if(p.y< -12)p.y=h+12;
-     const opacity=(.24+.21*Math.sin(elapsed*.85+p.phase))*p.depth,px=p.x+(pointer.x-.5)*20*p.depth,py=p.y+(pointer.y-.5)*12*p.depth;
+     opacity=(.24+.21*Math.sin(elapsed*.85+p.phase))*p.depth;px=p.x+(pointer.x-.5)*20*p.depth;py=p.y+(pointer.y-.5)*12*p.depth;}
      ctx.save();ctx.translate(px,py);ctx.globalAlpha=opacity;
      if(p.petal){ctx.rotate(elapsed*p.spin+p.phase);ctx.fillStyle='#d7b6a1';ctx.beginPath();ctx.ellipse(0,0,p.size*1.8,p.size*.7,0,0,Math.PI*2);ctx.fill();}
      else{ctx.fillStyle='#e3d5ad';ctx.beginPath();ctx.arc(0,0,p.size*.72,0,Math.PI*2);ctx.fill();}

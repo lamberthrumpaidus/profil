@@ -492,6 +492,7 @@
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
     import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
+    try { await import('/assets/js/rust-bootstrap.js'); } catch(e) { console.warn('Rust 404 fallback',e); }
     const PORTALS = [
       {
         id: 'portfolio',
@@ -642,6 +643,7 @@
 
     // --- Damerau-Levenshtein Smart URL Correction ---
     function damerauLevenshtein(a, b) {
+      if (window.PORTFOLIO_RUST) return window.PORTFOLIO_RUST.route_distance(a,b);
       const m = a.length, n = b.length;
       if (m === 0) return n;
       if (n === 0) return m;

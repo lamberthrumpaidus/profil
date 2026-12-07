@@ -27,8 +27,8 @@ Object.assign(translations,{"docs.entryLabel":["ARSIP PENGEMBANGAN","DEVELOPMENT
 Object.assign(translations,{"academic.avg.github":["Buka di GitHub ↗","Open on GitHub ↗"],"academic.oop.github":["Buka di GitHub ↗","Open on GitHub ↗"]});
 Object.assign(translations,{"contact.copy":["Salin alamat surel","Copy email address"],"services.web.title":["Pengembangan situs web","Website development"],"services.web.desc":["Situs profil, halaman landas, dan situs informatif bagi individu, komunitas, serta usaha kecil.","Profile websites, landing pages, and informational sites for individuals, communities, and small businesses."]});
 Object.assign(translations,{"contact.opt4":["Penawaran kerja","Work opportunity"],"contact.opt5":["Masukan dan saran","Feedback"]});
-function changeLanguage(){lang=lang==='id'?'en':'id';document.documentElement.lang=lang;try{localStorage.setItem('portfolio-language',lang)}catch{};$('#languageLabel').textContent=lang.toUpperCase();$$('[data-i18n]').forEach(el=>{const t=translations[el.dataset.i18n];if(t)el.textContent=t[lang==='id'?0:1]});const q=$('#projectSearch');q.placeholder=lang==='id'?q.dataset.placeholderId:q.dataset.placeholderEn;renderProjects();renderSkills();toast(tr('Bahasa Indonesia aktif','English enabled'));}
-function initTheme(){const saved=localStorage.getItem('portfolio-theme');if(saved==='light')document.documentElement.dataset.theme='light';$('#themeBtn').addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;localStorage.setItem('portfolio-theme',next)});}
+function changeLanguage(){lang=window.PORTFOLIO_RUST?.next_language(lang)??(lang==='id'?'en':'id');document.documentElement.lang=lang;try{localStorage.setItem('portfolio-language',lang)}catch{};$('#languageLabel').textContent=lang.toUpperCase();$$('[data-i18n]').forEach(el=>{const t=translations[el.dataset.i18n];if(t)el.textContent=t[lang==='id'?0:1]});const q=$('#projectSearch');q.placeholder=lang==='id'?q.dataset.placeholderId:q.dataset.placeholderEn;renderProjects();renderSkills();toast(tr('Bahasa Indonesia aktif','English enabled'));}
+function initTheme(){const saved=localStorage.getItem('portfolio-theme');if(saved==='light')document.documentElement.dataset.theme='light';$('#themeBtn').addEventListener('click',()=>{const next=window.PORTFOLIO_RUST?.next_theme(document.documentElement.dataset.theme||'dark')??(document.documentElement.dataset.theme==='light'?'dark':'light');document.documentElement.dataset.theme=next;localStorage.setItem('portfolio-theme',next)});}
 function initNavigation(){
   const menu=$('#menuBtn'), nav=$('#primaryNav'), lang=$('#languageBtn');
   lang?.addEventListener('click',changeLanguage);
@@ -45,7 +45,7 @@ function initNavigation(){
   let lastScrollY=window.scrollY;
   window.addEventListener('scroll',()=>{
     const h=document.documentElement;
-    $('#readingProgress').style.width=`${Math.min(100,100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))}%`;
+    $('#readingProgress').style.width=`${(window.PORTFOLIO_RUST?.scroll_progress(h.scrollTop,h.scrollHeight,h.clientHeight)??Math.min(100,100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)))}%`;
     $('#siteHeader').classList.toggle('scrolled',scrollY>40);
     if(nav?.classList.contains('open')&&Math.abs(window.scrollY-lastScrollY)>8)closeMenu();
     lastScrollY=window.scrollY;

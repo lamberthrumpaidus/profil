@@ -8,7 +8,7 @@ const tr=(id,en)=>lang==='en'?en:id,esc=s=>String(s??'').replace(/[&<>"']/g,c=>(
 const urlFor=p=>'documentation.html?project='+encodeURIComponent(p.id);
 const setTheme=()=>{$('docTheme').textContent=root.dataset.theme==='light'?tr('Tema gelap','Dark theme'):tr('Tema terang','Light theme');$('docTheme').setAttribute('aria-pressed',String(root.dataset.theme==='light'))};
 root.dataset.theme=read('portfolio-theme')==='light'?'light':'dark';
-$('docTheme').onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';write('portfolio-theme',root.dataset.theme);setTheme()};
+$('docTheme').onclick=()=>{root.dataset.theme=window.PORTFOLIO_RUST?.next_theme(root.dataset.theme||'dark')??(root.dataset.theme==='light'?'dark':'light');write('portfolio-theme',root.dataset.theme);setTheme()};
 function list(){const q=$('docSearch').value.trim().toLowerCase(),cat=$('docFilter').value;let rustIds=null;if(window.PORTFOLIO_RUST){try{rustIds=new Set(JSON.parse(window.PORTFOLIO_RUST.filter_documents(JSON.stringify(projects),cat,q,lang)))}catch(error){console.warn('Rust documentation fallback',error)}}visible=rustIds?projects.filter(p=>rustIds.has(p.id)):projects.filter(p=>(cat==='all'||p.category===cat)&&[title(p),val(p,'summary'),...(p.stack||[])].join(' ').toLowerCase().includes(q));$('docCount').textContent=visible.length+' '+tr('karya','projects');$('docList').innerHTML=visible.map(p=>'<a href="'+esc(urlFor(p))+'" data-id="'+esc(p.id)+'" '+(p===active?'aria-current="true"':'')+'><span>'+String(projects.indexOf(p)+1).padStart(2,'0')+'</span><span>'+esc(title(p))+'</span></a>').join('')||'<p>'+tr('Tidak ada karya yang sesuai.','No matching projects.')+'</p>';navButtons()}
 function navButtons(){const n=visible.indexOf(active);$('docPrev').disabled=n<=0;$('docNext').disabled=n<0||n>=visible.length-1;}
 function render(animate=false){if(!active)return;const p=active,cover=p.code?'<pre class="doc-cover-code"><code>'+esc(p.code)+'</code></pre>':p.image?'<img class="doc-cover" src="'+esc(p.image)+'" '+(p.imageFallback?'data-fallback="'+esc(p.imageFallback)+'"':'')+' alt="'+esc(tr('Visual proyek ','Project visual ')+title(p))+'">':'';
@@ -20,7 +20,7 @@ function select(p,push=true){if(!p)return;active=p;if(push)history.pushState({pr
 $('docList').onclick=e=>{const a=e.target.closest('[data-id]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();select(projects.find(p=>p.id===a.dataset.id))};
 $('docSearch').oninput=list;$('docFilter').onchange=list;$('docPrev').onclick=()=>select(visible[visible.indexOf(active)-1]);$('docNext').onclick=()=>select(visible[visible.indexOf(active)+1]);
 function language(){root.lang=lang;$('docLang').textContent=lang.toUpperCase();document.querySelectorAll('[data-doc-i18n]').forEach(el=>{const m=messages[el.dataset.docI18n];if(m)el.textContent=tr(...m)});$('docSearch').placeholder=tr('Nama atau teknologi','Name or technology');setTheme();render();}
-$('docLang').onclick=()=>{lang=lang==='id'?'en':'id';write('portfolio-language',lang);language()};
+$('docLang').onclick=()=>{lang=window.PORTFOLIO_RUST?.next_language(lang)??(lang==='id'?'en':'id');write('portfolio-language',lang);language()};
 window.addEventListener('popstate',()=>{active=projects.find(p=>p.id===new URLSearchParams(location.search).get('project'))||projects[0];render()});
 document.addEventListener('error',e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.dataset.fallback){img.src=img.dataset.fallback;delete img.dataset.fallback}},true);
 window.addEventListener('portfolio-rust-ready',list);

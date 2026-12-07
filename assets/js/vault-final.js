@@ -45,7 +45,7 @@ function build(){
 }
 function resize(){if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<540?57:42;camera.position.set(w<540?2.05:2.9,2.1,w<540?8:8.5);camera.lookAt(0,.27,0);camera.updateProjectionMatrix()}
 function pose(p){
- const align=range(p,.04,.33),insert=range(p,.34,.69),turn=range(p,.70,.83),open=range(p,.84,1);
+ const [align,insert,turn,open]=window.PORTFOLIO_RUST?.vault_pose(p)??[range(p,.04,.33),range(p,.34,.69),range(p,.70,.83),range(p,.84,1)];
  if(key){key.position.set(1.9-2.45*align,-.64,3.5-2.08*insert);key.rotation.set(0,-.23*(1-align),-.13*(1-align)+turn*(Math.PI/2))}
  if(shackle){shackle.position.y=.95*open;shackle.rotation.z=.25*open}
  if(slotRing){slotRing.material.emissive=new THREE.Color(0x3f3020);slotRing.material.emissiveIntensity=.12+.5*open}
@@ -54,7 +54,7 @@ function pose(p){
 }
 function startLoop(){if(!animationFrame&&!document.hidden&&visible)animationFrame=requestAnimationFrame(render)}
 function render(t){animationFrame=0;if(document.hidden||!visible)return;
- if(running){progress=clamp((t-start)/3900);pose(smooth(progress));if(progress>=1){running=false;unlocked=true;status.textContent='Akses terbuka';button.textContent='Lihat karya ↗';button.setAttribute('aria-label','Lihat karya portofolio');button.disabled=false;stage.classList.add('is-unlocked');window.dispatchEvent(new CustomEvent('portfolio:vault-unlocked'))}}
+ if(running){progress=clamp((t-start)/3900);pose(window.PORTFOLIO_RUST?.ease(progress)??smooth(progress));if(progress>=1){running=false;unlocked=true;status.textContent='Akses terbuka';button.textContent='Lihat karya ↗';button.setAttribute('aria-label','Lihat karya portofolio');button.disabled=false;stage.classList.add('is-unlocked');window.dispatchEvent(new CustomEvent('portfolio:vault-unlocked'))}}
  if(renderer){if(!reduce){const w=stage.clientWidth<540;camera.position.set((w?2.05:2.9)+pointer.x*.4,2.1+pointer.y*.23,w?8:8.5);camera.lookAt(0,.27,0);if(portal)portal.rotation.z+=.0008;if(portalLight)portalLight.position.set(1.0+pointer.x*3,1.65+pointer.y*2,3.5)}renderer.render(scene,camera)}
  if(visible)animationFrame=requestAnimationFrame(render)
 }

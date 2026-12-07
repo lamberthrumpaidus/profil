@@ -135,3 +135,6 @@ mod tests {
         assert!(v["html"].as_str().unwrap().contains("project-c"));
     }
 }
+
+mod contact;
+mod motion;

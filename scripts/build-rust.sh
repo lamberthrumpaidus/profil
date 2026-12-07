@@ -18,3 +18,9 @@ wasm-pack build --release --target web --out-dir dist/pkg --out-name portfolio -
 rm -f dist/pkg/.gitignore
 test -s dist/pkg/portfolio.js
 test -s dist/pkg/portfolio_bg.wasm
+
+# Bundle the same Rust core into the serverless function, without filesystem-dependent WASM loading.
+mkdir -p netlify/rust-contact
+cp dist/pkg/portfolio.js netlify/rust-contact/contact.mjs
+node --input-type=module -e "import fs from 'node:fs'; fs.writeFileSync('netlify/rust-contact/binary.mjs','export default '+JSON.stringify(fs.readFileSync('dist/pkg/portfolio_bg.wasm').toString('base64'))+';\\n')"
+node --input-type=module -e "import {initSync,prepare_contact} from './netlify/rust-contact/contact.mjs'; import binary from './netlify/rust-contact/binary.mjs'; initSync({module:Buffer.from(binary,'base64')}); if(JSON.parse(prepare_contact('{}','','')).status!==400) process.exit(1)"
