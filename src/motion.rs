@@ -69,3 +69,8 @@ mod tests {
     #[test] fn navigation(){assert_eq!(next_language("id"),"en");assert_eq!(next_theme("light"),"dark");assert_eq!(scroll_progress(100.,200.,100.),100.);}
     #[test] fn particle_positions(){let a=garden_fireflies(&[0.,0.,0.],0.);assert_eq!(a.len(),3);assert!((a[2]-0.38).abs()<0.001);}
 }
+
+#[wasm_bindgen]
+pub fn lerp(from:f64,to:f64,rate:f64)->f64{from+(to-from)*rate}
+#[wasm_bindgen]
+pub fn shader_strength(current:f64)->f64{(current+0.065).min(1.)}

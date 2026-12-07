@@ -663,6 +663,7 @@
     }
 
     function findBestRouteSuggestion(rawPathname) {
+      if(window.PORTFOLIO_RUST){try{const candidates=[...PORTALS,...STATIC_ROUTES];const idx=JSON.parse(window.PORTFOLIO_RUST.recommend_route(rawPathname,JSON.stringify(candidates)));return idx===null?null:candidates[idx];}catch(e){console.warn('Rust route fallback',e)}}
       const cleaned = rawPathname.toLowerCase().replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9\-_.]/g, '');
       if (!cleaned) return null;
       const firstSeg = cleaned.split('/')[0];

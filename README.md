@@ -90,3 +90,7 @@ Pemeriksaan browser: `document.documentElement.dataset.portfolioEngine` harus be
 ## Migrasi Rust — tahap 2
 
 Rust kini juga memproses validasi kontak, penyusunan dua email Resend, idempotensi SHA-256, verifikasi hasil pengiriman, perhitungan pose kunci 3D, posisi partikel dan ikan, gelombang design-system, progres scroll, pergantian bahasa/tema, dan jarak edit saran halaman 404. Netlify masih menggunakan adaptor HTTP Node dan Three.js/GSAP tetap sebagai adaptor/mesin rendering. Kode lama pada browser tetap sebagai fallback; ini belum migrasi murni seluruh JavaScript. Email harus diuji pada Netlify Deploy Preview dengan environment variables yang sah. Build menghasilkan WebAssembly browser dan modul yang dibundel ke fungsi Netlify; folder hasil build diabaikan Git. Tidak ada rahasia yang disimpan dalam source.
+
+## Migrasi Rust — tahap 3
+
+Perender dokumentasi lengkap, pencarian perintah, saran rute 404, interpolasi animasi, dan server preview localhost kini memiliki implementasi Rust. Untuk preview jalankan `bash scripts/build-rust.sh` kemudian `cargo run --bin serve`. Server lokal tidak menyediakan gateway Netlify atau pengiriman email produksi. Three.js/GSAP, shader GLSL, data JavaScript historis, penghubung DOM dan fallback browser masih dipertahankan untuk kompatibilitas; migrasi tidak diklaim 100% Rust. Branch main tidak disentuh.

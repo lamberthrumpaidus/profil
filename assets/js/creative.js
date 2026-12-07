@@ -25,7 +25,7 @@ function magnetic(){
  const ring=document.createElement('div');ring.className='creative-cursor';ring.setAttribute('aria-hidden','true');document.body.append(ring);
  let x=-100,y=-100,tx=-100,ty=-100,active=false,raf=0;
  document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
- function draw(){raf=0;x+=(tx-x)*.27;y+=(ty-y)*.27;ring.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';if(Math.abs(x-tx)+Math.abs(y-ty)>.5)raf=requestAnimationFrame(draw)}
+ function draw(){raf=0;if(window.PORTFOLIO_RUST){x=window.PORTFOLIO_RUST.lerp(x,tx,.27);y=window.PORTFOLIO_RUST.lerp(y,ty,.27)}else{x+=(tx-x)*.27;y+=(ty-y)*.27;}ring.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';if(Math.abs(x-tx)+Math.abs(y-ty)>.5)raf=requestAnimationFrame(draw)}
  const targets='.hero-primary,.hero-explore,.lock-action,.doc-launch,.form-send';
  document.addEventListener('pointerover',e=>{if(e.target.closest(targets)){ring.classList.add('is-active');active=true}});
  document.addEventListener('pointerout',e=>{if(e.target.closest(targets)){ring.classList.remove('is-active');active=false}});

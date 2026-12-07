@@ -58,7 +58,7 @@ void main(){
  }
  function resize(){if(!active||!renderer)return;const r=active.holder.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);material.uniforms.uViewAspect.value=r.width/r.height}
  function draw(time){raf=0;if(!active||!visible||document.hidden)return;if(time-last<30){raf=requestAnimationFrame(draw);return}last=time;
-   material.uniforms.uTime.value=time*.001;material.uniforms.uStrength.value=Math.min(1,material.uniforms.uStrength.value+.065);
+   material.uniforms.uTime.value=time*.001;material.uniforms.uStrength.value=(window.PORTFOLIO_RUST?.shader_strength(material.uniforms.uStrength.value)??Math.min(1,material.uniforms.uStrength.value+.065));
    material.uniforms.uMouse.value.lerp(new THREE.Vector2(mouse.x,mouse.y),.22);
    renderer.render(scene,camera);raf=requestAnimationFrame(draw);
  }
