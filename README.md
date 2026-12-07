@@ -75,3 +75,14 @@ Buka `http://127.0.0.1:8000/`. Node.js diperlukan untuk server lokal; website da
 <div align="center">
   <sub>Create by LamberthRumpaidus · <a href="https://github.com/lamberthrumpaidus/lamberthrumpaidus">Lamberth Rumpaidus</a></sub>
 </div>
+
+## Migrasi Rust — tahap 1 (branch rust-migration)
+
+Logika pemfilteran dan perenderan katalog proyek, keahlian, proses, serta pencarian dokumentasi kini memiliki implementasi Rust yang dikompilasi menjadi WebAssembly. HTML/CSS tetap diperlukan oleh browser; modul JavaScript kecil memuat WASM. Renderer lama dipertahankan sebagai fallback selama migrasi. Animasi Three.js/GSAP, bahasa, tema, navigasi, kontak Resend, dan halaman 404 belum dipindah ke Rust. Semua rute reverse proxy dipertahankan. Jangan merge sebelum pemeriksaan build, browser, dan pengiriman email berhasil.
+
+```bash
+bash scripts/build-rust.sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Pemeriksaan browser: `document.documentElement.dataset.portfolioEngine` harus bernilai `rust-wasm`; uji pencarian, filter, pergantian bahasa, dokumentasi, responsivitas, 3D dan kontak pada preview Netlify. Tes lokal tidak menjalankan Netlify Functions. Cargo.lock harus dibuat dan dikomit setelah build terverifikasi.
