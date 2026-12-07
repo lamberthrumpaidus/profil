@@ -1,0 +1,25 @@
+name: Rust migration verification
+on:
+  push:
+    branches: [rust-migration]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Rust WebAssembly and run unit tests
+        run: bash scripts/build-rust.sh
+      - name: Check generated module
+        run: |
+          test -s dist/pkg/portfolio_bg.wasm
+          test -s dist/index.html
+          test -s dist/documentation.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-rust-preview
+          path: dist/
