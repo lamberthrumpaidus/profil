@@ -1,5 +1,5 @@
 // Create by LamberthRumpaidus — browser WebAssembly bridge.
-import init, * as core from '/pkg/portfolio.js';
+import init, * as core from '/pkg/portfolio.js?v=20261208-rust';
 try {
   await init();
   window.PORTFOLIO_RUST = Object.freeze({...core});

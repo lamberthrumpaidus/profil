@@ -98,3 +98,7 @@ Perender dokumentasi lengkap, pencarian perintah, saran rute 404, interpolasi an
 ### Pengujian tahap lanjutan
 
 `node scripts/test-contact.mjs` menguji adaptor Netlify dengan Resend palsu (tidak ada email yang benar-benar dikirim). GitHub Actions juga menjalankan pengujian Chromium untuk memastikan WASM benar-benar aktif, katalog, filter, bahasa, tema dan dokumentasi berfungsi. Hasil pengujian pada branch terbaru harus lulus sebelum deployment produksi.
+
+### Publikasi migrasi
+
+Pengujian browser lokal memblokir layanan eksternal (font, CDN, gambar jarak jauh) dan menguji fallback tanpa WebGL agar jaringan luar tidak menyebabkan timeout. Setelah seluruh pengujian lulus, workflow pada branch rust-migration mencoba fast-forward ke main hanya jika main masih pada commit awal dan commit yang diuji masih merupakan head branch. Tidak menggunakan force push. Status Netlify dan email produksi harus diverifikasi terpisah.
